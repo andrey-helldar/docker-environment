@@ -30,12 +30,14 @@ docker compose pull
 docker compose restart
 ```
 
+For PostgreSQL 17 or earlier, set `PGSQL_VOLUME_TARGET=/var/lib/postgresql/data` in `.env` alongside `PGSQL_VERSION`.
+
 ## Credentials
 
 By default, the following credentials are used:
 
 ```ini
-PGSQL_VERSION = latest
+PGSQL_VERSION = 19
 ELK_VERSION = 9.1.5
 
 DB_DATABASE = default

@@ -1,7 +1,7 @@
 name: dev
 services:
     pgsql:
-        image: 'postgres:${PGSQL_VERSION:-latest}'
+        image: 'postgres:${PGSQL_VERSION:-19}'
         shm_size: 128m
         ports:
             - '${FORWARD_DB_PORT:-5432}:5432'
@@ -11,12 +11,11 @@ services:
             POSTGRES_USER: '${DB_USERNAME:-dev}'
             POSTGRES_PASSWORD: '${DB_PASSWORD:-dev}'
         volumes:
-            - 'pgsql:/var/lib/postgresql/data'
+            - 'pgsql:${PGSQL_VOLUME_TARGET:-/var/lib/postgresql}'
             - './pgsql/create-testing-database.sql:/docker-entrypoint-initdb.d/10-create-testing-database.sql'
         networks:
             - dev
         command: >
-            pg_upgrade --link
             postgres 
             -c autovacuum_vacuum_scale_factor=0.01 
             -c autovacuum_vacuum_threshold=1000 
