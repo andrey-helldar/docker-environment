@@ -16,6 +16,7 @@ services:
         networks:
             - dev
         command: >
+            pg_upgrade --link
             postgres 
             -c autovacuum_vacuum_scale_factor=0.01 
             -c autovacuum_vacuum_threshold=1000 
